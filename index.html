@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Аттестация: статус и сроки</title>
+<meta name="claude:search" content="Страница с тремя кнопками: работа системы, доставка писем и последние дни аттестации. У каждой кнопки есть переключатель: включить можно не больше двух, при включении третьего первый отключается.">
+<style>
+:root{color-scheme:light;--bg:#eef2f6;--card:#fff;--ink:#14263a;--line:#c5d1de;--ok:#1d7a4f;--mail:#2459b3;--due:#b3432b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1a27;--card:#182637;--ink:#e8eef5;--line:#33475e;--ok:#5fc795;--mail:#83adf5;--due:#f08d75}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1a27;--card:#182637;--ink:#e8eef5;--line:#33475e;--ok:#5fc795;--mail:#83adf5;--due:#f08d75}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:30rem;margin:auto;padding:3rem 1.25rem}
+h1{font-size:1.7rem;margin:0 0 1.5rem}
+button{display:block;width:100%;text-align:left;margin-top:.75rem;padding:1.1rem 1.25rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:6px;font:600 1.1rem system-ui,sans-serif;cursor:pointer}
+button[aria-expanded="true"]{border-color:var(--c)}
+button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+p{margin:0;padding:.9rem 1.25rem}
+button{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+button::after{content:"";flex:none;width:3rem;height:1.6rem;border-radius:1rem;background:radial-gradient(circle at .8rem 50%,#fff .6rem,transparent .65rem) var(--line)}
+button[aria-checked="true"]{border-color:var(--c)}
+button[aria-checked="true"]::after{background:radial-gradient(circle at 2.2rem 50%,#fff .6rem,transparent .65rem) var(--c)}
+</style>
+</head>
+<body>
+<main>
+<h1>Аттестация</h1>
+<button style="--c:var(--ok)" role="switch" aria-checked="false">Работает стабильно</button>
+<p hidden>Система работает в обычном режиме. Можно пользоваться.</p>
+<button style="--c:var(--mail)" role="switch" aria-checked="false">Приходят письма</button>
+<p hidden>Письма отправляются. Если письма нет, проверьте папку «Спам» и правильность адреса почты.</p>
+<button style="--c:var(--due)" role="switch" aria-checked="false">Последние дни аттестации</button>
+<p hidden>Аттестация заканчивается. Завершите все шаги, не откладывая на последний день.</p>
+</main>
+<script>
+var on=[];
+function set(b,v){
+  b.setAttribute('aria-checked',String(v));
+  b.nextElementSibling.hidden=!v;
+}
+document.querySelectorAll('button').forEach(function(b){
+  b.onclick=function(){
+    var i=on.indexOf(b);
+    if(i>-1){on.splice(i,1);set(b,false);return;}
+    if(on.length===2)set(on.shift(),false);
+    on.push(b);
+    set(b,true);
+  };
+});
+</script>
+</body>
+</html>
